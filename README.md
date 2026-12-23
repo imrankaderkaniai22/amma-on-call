@@ -15,6 +15,10 @@ She gets angrier each time the build fails. When it passes, she stops calling.
 
 **[Open the browser demo](https://amma-on-call.vercel.app/)** and press **Break the build**. It needs no account, and no real call is made.
 
+<a href="amma-on-call-reel.mp4"><img src="amma-on-call-reel.jpg" width="240" alt="Amma, drawn as a cartoon, on a phone call"></a>
+
+**[Watch the 48-second reel](amma-on-call-reel.mp4)** (simulated call, AI voice from elevenlabs.io)
+
 It is plain HTML and JavaScript in [demo/](demo/). To run it on your own computer:
 
 ```
