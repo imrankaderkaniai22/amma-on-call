@@ -1,0 +1,16 @@
+{
+  "scold": [
+    "Kanna, the build broke. Did you eat? First fix this, then eat.",
+    "Again? Same build, broken again. Next door Karthik never breaks the build.",
+    "Third time. Enough. I am telling your father, and I am telling your team lead."
+  ],
+  "details": "It is {workflow}, on branch {branch}.",
+  "menu": "Press 1, I will run the build again. Press 2, you get five more minutes. Only five.",
+  "rerun_ok": "Good. The build is running again. Drink some water.",
+  "rerun_failed": "I could not restart the build. Even GitHub is not listening to me. Go and check the logs.",
+  "snooze": "Five minutes. I am watching the clock.",
+  "snooze_denied": "No more snooze. Get up and fix it.",
+  "wrong_key": "That is not 1 or 2. This is what you learned in college?",
+  "no_input": "Not answering your own mother. Fine. The build is still broken. Bye.",
+  "passed": "Build passed. I knew you could do it. Now eat."
+}

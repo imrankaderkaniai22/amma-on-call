@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amma On-Call</title>
+<meta name="description" content="Your build breaks. Your phone rings. It is Amma.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="left">
+    <h1>Amma On-Call</h1>
+    <p class="lead">Your build breaks. Your phone rings. It is Amma.</p>
+
+    <div class="calendar" aria-live="polite">
+      <div class="calendar-top">CI, branch main</div>
+      <div class="calendar-num" id="buildNum">41</div>
+      <div class="calendar-status" id="buildStatus">Build passed</div>
+    </div>
+
+    <button id="break" class="primary">Break the build</button>
+    <label class="mute"><input type="checkbox" id="sound" checked> Sound</label>
+    <p class="note">This page is a simulation. It does not call a real phone. The real app calls through the Vobiz Voice API.</p>
+  </section>
+
+  <section class="phone" aria-label="Simulated phone">
+    <div class="screen" id="screen" data-state="idle">
+      <div class="caller">
+        <div class="avatar" aria-hidden="true">அ</div>
+        <div class="name">Amma</div>
+        <div class="state" id="state">No calls. She is proud of you.</div>
+      </div>
+      <p class="caption" id="caption" aria-live="assertive"></p>
+      <div class="ringing">
+        <button id="decline" class="round red">Decline</button>
+        <button id="accept" class="round green">Answer</button>
+      </div>
+      <div class="keypad" id="keypad" role="group" aria-label="Keypad"></div>
+    </div>
+  </section>
+
+  <section class="wire">
+    <h2>What the server tells Vobiz to do</h2>
+    <pre id="xml" tabindex="0">Break the build to see the VobizXML.</pre>
+  </section>
+</main>
+<footer>Unofficial project. Not made or endorsed by Vobiz.</footer>
+<script src="flow.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

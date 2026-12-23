@@ -1,0 +1,40 @@
+:root { --paper:#fff6e0; --ink:#2b1a12; --red:#a8201a; --green:#1f6b45; --gold:#e0a526; --line:#e4d3ab; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink);
+  font:17px/1.5 "Trebuchet MS","Segoe UI",sans-serif; }
+main { flex:1; width:100%; max-width:1040px; margin:0 auto; padding:40px 24px; display:grid; gap:32px 56px;
+  grid-template-columns:minmax(0,1fr) 320px; align-items:start; }
+h1 { font:700 clamp(38px,6vw,60px)/1.05 Georgia,serif; margin:0; color:var(--red); }
+h2 { font-size:17px; margin:0 0 8px; }
+.lead { font-size:21px; margin:10px 0 26px; }
+.calendar { width:220px; background:#fff; border:1px solid var(--line); border-radius:6px; text-align:center; overflow:hidden; margin-bottom:24px; }
+.calendar-top { background:var(--red); color:#fff; padding:7px; font-size:15px; }
+.calendar-num { font:700 84px/1.15 Georgia,serif; }
+.calendar-status { padding:0 8px 12px; font-weight:700; color:var(--green); }
+.calendar.failed .calendar-num, .calendar.failed .calendar-status { color:var(--red); }
+.calendar.running .calendar-status { color:#855a00; }
+button { font:inherit; font-weight:700; border:0; cursor:pointer; color:#fff; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+button:focus-visible, pre:focus-visible, input:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+.primary { background:var(--ink); padding:14px 24px; border-radius:8px; }
+.mute { margin-left:16px; white-space:nowrap; }
+.note { font-size:15px; max-width:46ch; margin:22px 0 0; }
+.phone { background:#1c1210; border-radius:38px; padding:12px; }
+.screen { height:540px; border-radius:28px; background:var(--red); color:#fff; padding:32px 20px 24px; display:flex; flex-direction:column; text-align:center; }
+.screen[data-state=idle] { background:var(--green); }
+.avatar { width:88px; height:88px; margin:0 auto 10px; border-radius:50%; background:var(--gold); color:var(--ink); font:700 46px/88px "Nirmala UI","Noto Sans Tamil",serif; }
+.name { font:700 28px Georgia,serif; }
+.caption { flex:1; margin:16px 0; font-size:18px; overflow:auto; }
+.ringing, .keypad { display:none; }
+.screen[data-state=ringing] .ringing { display:flex; justify-content:space-between; padding:0 8px; }
+.screen[data-state=call] .keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.round { width:104px; height:52px; border-radius:26px; border:2px solid #fff; }
+.red { background:#5d0f0b; } .green { background:var(--green); }
+.keypad button { height:44px; border-radius:22px; background:#7d1712; }
+.screen[data-state=ringing] .avatar { animation:shake .5s infinite; }
+@keyframes shake { 25% { transform:rotate(-9deg); } 75% { transform:rotate(9deg); } }
+.wire { grid-column:1/-1; min-width:0; }
+pre { margin:0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; font:14px/1.55 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+footer { text-align:center; padding:16px; font-size:14px; }
+@media (max-width:760px) { main { grid-template-columns:minmax(0,1fr); padding:28px 16px; } .phone { width:100%; max-width:340px; margin:0 auto; } }
+@media (prefers-reduced-motion:reduce) { .screen[data-state=ringing] .avatar { animation:none; } }
