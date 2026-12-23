@@ -19,6 +19,9 @@ ENV = {
 }
 
 
+NO_RECORDINGS = DEMO / "no-recordings"
+
+
 class World:
     """The whole app with fake Vobiz, GitHub, clock and timer."""
 
@@ -27,7 +30,7 @@ class World:
         self.posts, self.timers, self.now, self.fail = [], [], 1000.0, None
         self.oncall = OnCall(self.config, Vobiz(self.config, self.post), GitHub(self.config, self.post),
                              clock=lambda: self.now, timer=self.timer)
-        self.http = create_app(self.config, self.oncall).test_client()
+        self.http = create_app(self.config, self.oncall, Voice(self.config.public_url, NO_RECORDINGS)).test_client()
 
     def post(self, url, headers, body):
         if self.fail and self.fail in url:
@@ -232,5 +235,16 @@ def test_browser_demo_shows_the_same_xml_as_the_server():
     )
     out = subprocess.run(["node", "-e", script, str(DEMO / "flow.js"), str(DEMO / "lines.json")],
                          capture_output=True, text=True, check=True, encoding="utf-8").stdout.splitlines()
-    voice = Voice("https://a.example", DEMO / "no-recordings")
+    voice = Voice("https://a.example", NO_RECORDINGS)
     assert out == [voice.answer(Incident(1, "CI", "main", 2, id="ID")), voice.reply("snooze")]
+
+
+def test_every_recording_the_demo_lists_exists():
+    listed = json.loads((DEMO / "audio" / "recordings.json").read_text(encoding="utf-8"))
+    assert sorted(f.stem for f in (DEMO / "audio").glob("*.mp3")) == sorted(listed)
+
+
+def test_a_call_plays_the_recordings_that_come_with_the_app():
+    gather = ET.fromstring(Voice("https://a.example").answer(Incident(1, "CI", "main", 3))).find("Gather")
+    assert [e.tag for e in gather] == ["Play", "Speak", "Play"]
+    assert gather[0].text == "https://a.example/audio/scold_3.mp3"
