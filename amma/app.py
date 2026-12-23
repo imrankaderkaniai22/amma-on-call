@@ -11,11 +11,11 @@ from .voice import DEMO, Voice
 log = logging.getLogger("amma")
 
 
-def create_app(config, oncall=None) -> Flask:
+def create_app(config, oncall=None, voice=None) -> Flask:
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
     oncall = oncall or OnCall(config, Vobiz(config), GitHub(config))
-    voice = Voice(config.public_url)
+    voice = voice or Voice(config.public_url)
 
     def xml(body: str) -> Response:
         return Response(body, mimetype="application/xml")
