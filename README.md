@@ -13,7 +13,7 @@ She gets angrier each time the build fails. When it passes, she stops calling.
 
 ## Try it without a phone
 
-**[Open the browser demo](https://imrankaderkaniai22.github.io/amma-on-call/demo/)** and press **Break the build**. It needs no account, and no real call is made.
+**[Open the browser demo](https://amma-on-call.vercel.app/)** and press **Break the build**. It needs no account, and no real call is made.
 
 It is plain HTML and JavaScript in [demo/](demo/). To run it on your own computer:
 
