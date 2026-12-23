@@ -13,13 +13,15 @@ She gets angrier each time the build fails. When it passes, she stops calling.
 
 ## Try it without a phone
 
-The browser demo is plain HTML and JavaScript in [demo/](demo/). It needs no account:
+**[Open the browser demo](https://imrankaderkaniai22.github.io/amma-on-call/demo/)** and press **Break the build**. It needs no account, and no real call is made.
+
+It is plain HTML and JavaScript in [demo/](demo/). To run it on your own computer:
 
 ```
 py -3 -m http.server 8000 --directory demo
 ```
 
-Open http://localhost:8000 and press **Break the build**.
+Then open http://localhost:8000.
 
 ## Status
 
@@ -74,7 +76,7 @@ py -3 -m venv .venv
 
 ### Use a real voice
 
-Vobiz text to speech has no Tamil voice, so record one. Save MP3 files in `demo/audio/` and they replace the robot voice: `scold_1.mp3`, `scold_2.mp3`, `scold_3.mp3`, `menu.mp3`, `rerun_ok.mp3`, `rerun_failed.mp3`, `snooze.mp3`, `snooze_denied.mp3`, `wrong_key.mp3`, `no_input.mp3`. The browser demo keeps using the browser's own voice. Ask before you use someone's voice.
+Vobiz text to speech has no Tamil voice, so record one. Make a `demo/audio/` folder and save MP3 files in it. They replace the robot voice: `scold_1.mp3`, `scold_2.mp3`, `scold_3.mp3`, `menu.mp3`, `rerun_ok.mp3`, `rerun_failed.mp3`, `snooze.mp3`, `snooze_denied.mp3`, `wrong_key.mp3`, `no_input.mp3`. The browser demo keeps using the browser's own voice. Ask before you use someone's voice.
 
 ## Safety choices
 
