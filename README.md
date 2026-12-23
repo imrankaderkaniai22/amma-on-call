@@ -76,7 +76,7 @@ py -3 -m venv .venv
 
 ### Use a real voice
 
-Vobiz text to speech has no Tamil voice, so record one. Make a `demo/audio/` folder and save MP3 files in it. They replace the robot voice: `scold_1.mp3`, `scold_2.mp3`, `scold_3.mp3`, `menu.mp3`, `rerun_ok.mp3`, `rerun_failed.mp3`, `snooze.mp3`, `snooze_denied.mp3`, `wrong_key.mp3`, `no_input.mp3`. The browser demo keeps using the browser's own voice. Ask before you use someone's voice.
+Vobiz text to speech has no Tamil voice, so record one. Save MP3 files in `demo/audio/`. They replace the robot voice: `scold_1.mp3`, `scold_2.mp3`, `scold_3.mp3`, `menu.mp3`, `rerun_ok.mp3`, `rerun_failed.mp3`, `snooze.mp3`, `snooze_denied.mp3`, `wrong_key.mp3`, `no_input.mp3`. For the browser demo, also list the names in `demo/audio/recordings.json`, for example `["scold_1", "menu"]`. The demo can play `details.mp3` too. Any line without a recording uses the browser's own voice. Ask before you use someone's voice.
 
 ## Safety choices
 
