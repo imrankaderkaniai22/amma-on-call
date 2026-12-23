@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const SNOOZE_SECONDS = 10; // the real app waits 5 minutes
 const MAX_SNOOZES = 2;
-let LINES, ringer, audio, token = 0;
+let LINES, ringer, audio, clip, recordings = [], token = 0;
 let build = 41, failures = 0, snoozes = 0;
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -33,19 +33,40 @@ function beep() {
 }
 function stopRinging() { clearInterval(ringer); }
 
-// Shows the line and speaks it. Moves on by itself if the browser has no voice.
-function say(text) {
+// Shows the line and says it: a recording if audio/recordings.json lists one, otherwise the browser's voice.
+async function say(name, text) {
   $("caption").textContent = text;
-  const reading = wait(1200 + text.length * 55);
-  if (!$("sound").checked || !window.speechSynthesis) return reading;
+  if (!$("sound").checked) return wait(1200 + text.length * 55);
+  if (recordings.includes(name)) {
+    const mine = token;
+    const played = await play(`audio/${name}.mp3`);
+    if (played || mine !== token) return;
+  }
+  return speak(text);
+}
+function play(file) {
+  return new Promise((done) => {
+    clip = new Audio(file);
+    clip.onended = () => done(true);
+    clip.onpause = () => done(true);
+    clip.onerror = () => done(false);
+    clip.play().catch(() => done(false));
+  });
+}
+// Indian English, a woman's voice if the browser has one. Moves on by itself if there is no voice at all.
+function speak(text) {
+  if (!window.speechSynthesis) return wait(1200 + text.length * 55);
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "en-IN";
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-") === "en-IN");
+  const indian = speechSynthesis.getVoices().filter((v) => v.lang.replace("_", "-") === "en-IN");
+  const voice = indian.find((v) => /neerja|heera|veena|female/i.test(v.name)) || indian[0];
   if (voice) speech.voice = voice;
+  speech.pitch = 1.1;
+  speech.rate = 0.95;
   speechSynthesis.speak(speech);
   return Promise.race([new Promise((done) => { speech.onend = done; }), wait(3000 + text.length * 110)]);
 }
-function hush() { token++; window.speechSynthesis?.cancel(); }
+function hush() { token++; clip?.pause(); window.speechSynthesis?.cancel(); }
 
 function ring() {
   phone("ringing", "is calling you");
@@ -66,8 +87,13 @@ async function answer() {
   const mine = token;
   phone("call", "on the line");
   showXml(AmmaFlow.answerXml(LINES, { publicUrl: "https://your-server.example", id: "INCIDENT_ID", failures, workflow: "CI", branch: "main" }));
-  for (const line of [AmmaFlow.scold(LINES, failures), AmmaFlow.details(LINES, "CI", "main"), LINES.menu]) {
-    await say(line);
+  const lines = [
+    [`scold_${Math.min(failures, LINES.scold.length)}`, AmmaFlow.scold(LINES, failures)],
+    ["details", AmmaFlow.details(LINES, "CI", "main")],
+    ["menu", LINES.menu],
+  ];
+  for (const [name, text] of lines) {
+    await say(name, text);
     if (mine !== token) return;
   }
   await wait(10000);
@@ -78,7 +104,7 @@ async function hangUpWith(name) {
   const mine = token;
   phone("reply", "on the line");
   showXml(AmmaFlow.replyXml(LINES, name));
-  await say(LINES[name]);
+  await say(name, LINES[name]);
   return mine === token;
 }
 function endCall(text) {
@@ -115,8 +141,8 @@ async function press(key) {
   } else {
     hush();
     const mine = token;
-    for (const line of [LINES.wrong_key, LINES.menu]) {
-      await say(line);
+    for (const name of ["wrong_key", "menu"]) {
+      await say(name, LINES[name]);
       if (mine !== token) return;
     }
     await wait(10000);
@@ -138,4 +164,5 @@ document.addEventListener("keydown", (e) => {
   if ($("screen").dataset.state === "call" && /^[0-9*#]$/.test(e.key)) press(e.key);
 });
 $("break").disabled = true;
+fetch("audio/recordings.json").then((r) => r.json()).then((names) => { recordings = names; }).catch(() => {});
 fetch("lines.json").then((r) => r.json()).then((lines) => { LINES = lines; $("break").disabled = false; });
